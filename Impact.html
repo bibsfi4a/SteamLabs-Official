@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEAMLabs - Impact Report</title>
+    <!-- Google Fonts for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Basic Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.7; /* Slightly increased for better readability */
+            color: #4a4a4a; /* Softer dark grey */
+            background-color: #f0f2f5; /* Very light grey-blue for a clean background */
+            font-size: 1rem; /* Base font size */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: #2c3e50; /* Dark blue/grey - strong contrast */
+            margin-bottom: 1.2rem; /* Consistent spacing */
+            font-weight: 700; /* Default bold for headings */
+        }
+
+        h1 { font-size: clamp(2.8rem, 3.8vw, 4.8rem); } /* Fluid font size for H1 with clamp */
+        h2 { font-size: clamp(2.2rem, 2.8vw, 3.8rem); } /* Fluid font size for H2 with clamp */
+        h3 { font-size: clamp(1.8rem, 2vw, 3rem); } /* Fluid font size for H3 with clamp */
+        h4 { font-size: clamp(1.4rem, 1.6vw, 2.2rem); } /* Fluid font size for H4 with clamp */
+
+        p {
+            margin-bottom: 1.2rem; /* Consistent spacing */
+            font-size: 1.1em; /* Slightly larger paragraph text */
+        }
+
+        a {
+            text-decoration: none;
+            color: #3498db; /* A vibrant blue */
+            transition: color 0.3s ease-in-out;
+        }
+
+        a:hover {
+            color: #2980b9;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 90%; /* Fluid width for containers */
+            margin: 0 auto;
+            padding: 2.5rem 0; /* Increased vertical padding, horizontal managed by width */
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(230, 245, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            padding: 0.7rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            max-width: 1100px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 0.7rem 1rem;
+        }
+
+        .logo a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .logo-circle-img {
+            height: 45px;
+            width: auto;
+            display: block;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.0rem;
+            background: linear-gradient(to right, #e74c3c, #3498db, #f39c12, #2ecc71, #9b59b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .nav-links a {
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        .nav-links .donate-btn a {
+            background-color: #e74c3c;
+            color: #fff;
+            padding: 0.4rem 0.9rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-links .donate-btn a:hover {
+            background-color: #c0392b;
+            transform: translateY(-1px);
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 22px;
+            height: 2px;
+            background-color: #2c3e50;
+            margin: 4px;
+            transition: all 0.3s ease;
+        }
+
+        /* Impact Page Specific Styles */
+        .impact-hero {
+            background: 
+                linear-gradient(rgba(44, 62, 80, 0.75), rgba(52, 152, 219, 0.75)), /* Stronger blue-grey to blue gradient overlay */
+                url('https://i.ibb.co/tPk6p0v4/IMG-7857.webp') no-repeat center center/cover; /* NEW BACKGROUND IMAGE */
+            color: #fff;
+            text-align: center;
+            padding: 10rem 2rem; /* Increased vertical padding */
+            min-height: 100vh; /* Fills full height of screen */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5); /* Stronger text shadow */
+            background-size: cover;
+            background-position: center;
+            width: 100%; /* Fluid width */
+        }
+
+        .impact-hero h1 {
+            color: #fff;
+            font-size: clamp(3.5rem, 4.5vw, 5.5rem); /* Fluid font size for hero H1 */
+            margin-bottom: 1.5rem;
+            font-weight: 800; /* Extra bold */
+        }
+        .impact-hero p {
+            font-size: clamp(1.1rem, 1.4vw, 1.8rem); /* Fluid paragraph text */
+            opacity: 0.9;
+            max-width: 800px;
+            width: 90%; /* Fluid width */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Highlighted text within the hero paragraph */
+        .impact-hero p .highlight {
+            font-weight: 700; /* Bold for highlighting */
+            color: #fff; /* Ensure it's white to contrast with background */
+        }
+
+
+        .impact-numbers-section {
+            background-color: #fcfdff; /* Almost white, subtle contrast */
+            padding: 6rem 0; /* Increased padding */
+            text-align: center;
+            width: 100%; /* Fluid width */
+        }
+
+        .impact-numbers-section .container {
+            max-width: 1100px; /* Slightly wider container for stats grid */
+            width: 90%; /* Fluid width */
+        }
+
+        .impact-numbers-section h2 {
+            margin-bottom: 3.5rem; /* More space below section heading */
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        .impact-numbers-section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #3498db; /* Blue underline */
+            border-radius: 2px;
+        }
+
+
+        .impact-category {
+            margin-bottom: 4.5rem; /* More space between categories */
+            width: 100%; /* Fluid width */
+        }
+
+        .impact-category h3 {
+            font-size: clamp(1.8rem, 2.5vw, 3rem); /* Fluid font size for category titles */
+            color: #2c3e50;
+            margin-bottom: 2.5rem; /* More space below category title */
+            text-align: center;
+            position: relative;
+            padding-bottom: 0.5rem;
+            display: inline-block; /* Allows underline to fit content */
+        }
+        .impact-category h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #e74c3c; /* Red underline for category */
+            border-radius: 1px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid columns */
+            gap: 2rem; /* More spacing */
+            justify-content: center;
+            align-items: stretch; /* Ensure cards stretch to fill height in a row */
+            width: 100%; /* Fluid width */
+        }
+
+        .stat-card {
+            background-color: #fff; /* White background for cards */
+            padding: 2.5rem; /* More generous padding */
+            border-radius: 15px; /* More rounded corners */
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12); /* More pronounced shadow */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            width: 100%; /* Fluid width for cards in grid */
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px); /* More significant lift on hover */
+            box-shadow: 0 12px 35px rgba(0,0,0,0.18); /* Even stronger shadow on hover */
+        }
+
+        .stat-card .number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 3.5vw, 4.5rem); /* Fluid font size for numbers */
+            font-weight: 800; /* Extra bold for numbers */
+            color: #3498db; /* Vibrant blue for numbers */
+            margin-bottom: 0.8rem;
+            line-height: 1;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1); /* Subtle text shadow for numbers */
+        }
+
+        .stat-card .label {
+            font-size: clamp(1.1rem, 1.25vw, 1.5rem); /* Fluid font size for labels */
+            color: #555;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Custom Message Box */
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 30px;
+            background-color: #2ecc71;
+            color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 2000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .message-box.show {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: #cccccc;
+            padding: 4rem 0 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        footer .container {
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .footer-link-columns {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-link-columns div {
+            text-align: left;
+        }
+
+        .footer-link-columns a {
+            display: block;
+            color: #cccccc;
+            margin-bottom: 0.8rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link-columns a:hover {
+            color: #3498db;
+        }
+
+        .footer-social {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .footer-social a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: #3498db;
+        }
+
+        .footer-copyright {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #a0a0a0;
+            max-width: 70%;
+            line-height: 1.5;
+        }
+        
+        @keyframes navLinkFade {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0px);
+            }
+        }
+        
+        /* =================================== */
+        /*    COMPREHENSIVE MEDIA QUERIES      */
+        /* =================================== */
+        
+        @media (max-width: 992px) {
+            .logo-text {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                font-size: 0.9rem;
+            }
+            .logo-text {
+                display: none;
+            }
+            .impact-hero {
+                padding: 8rem 1rem;
+                min-height: 60vh;
+            }
+            .impact-hero h1 {
+                font-size: clamp(2.5rem, 6vw, 4rem);
+            }
+            .impact-hero p {
+                font-size: clamp(1rem, 2vw, 1.4rem);
+            }
+            .burger {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                right: 0;
+                top: 71px;
+                height: calc(100vh - 71px);
+                background-color: #ffffff;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                width: 70%;
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+                z-index: 999;
+                padding-top: 2rem;
+                box-shadow: -2px 0 8px rgba(0,0,0,0.15);
+                gap: 0;
+                overflow-y: auto;
+            }
+            .nav-links.nav-active {
+                transform: translateX(0%);
+            }
+            .nav-links li {
+                opacity: 0;
+                width: 100%;
+                text-align: center;
+            }
+            .nav-links a {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+            }
+            .nav-links .donate-btn a {
+                margin: 1rem auto;
+                display: inline-block;
+                width: auto;
+            }
+            .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .toggle .line2 { opacity: 0; }
+            .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            .stat-card {
+                padding: 2rem;
+            }
+            .footer-link-columns {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: center;
+            }
+             .footer-link-columns div {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .impact-hero {
+                padding: 6rem 0.5rem;
+                min-height: 70vh;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .stat-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html" aria-label="STEAMLabs Home">
+                    <img src="https://i.ibb.co/wZqjmSsy/Circle-Logo.png" alt="STEAMLabs Logo" class="logo-circle-img">
+                    <span class="logo-text">STEAMLabs</span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.html#get-involved">Get Involved</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="members.html">Our Board</a></li>
+                <li class="donate-btn"><a href="#donate">Donate</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="impact-hero">
+            <div class="container">
+                <h1>Our Impact: Transforming Lives Through STEM</h1>
+                <p><span class="highlight">See how STEAMLabs is making a difference around the world.</span> We believe in fostering curiosity, innovation, and critical thinking in every student we reach.</p>
+            </div>
+        </section>
+
+        <section class="impact-numbers-section">
+            <div class="container">
+                <h2>STEAMLabs International: By the Numbers</h2>
+                
+                <div class="impact-category">
+                    <h3>Global Reach</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="number">15+</div>
+                            <div class="label">U.S. Chapters</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">4</div>
+                            <div class="label">Intl. Partner Countries</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">3</div>
+                            <div class="label">Continents Active</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-category">
+                    <h3>Schools & Communities Served</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="number">30+</div>
+                            <div class="label">Communities Impacted</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">15+</div>
+                            <div class="label">School Partnerships</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">5</div>
+                            <div class="label">School Districts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-category">
+                    <h3>Student Impact</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="number">500+</div>
+                            <div class="label">Elementary Students Served</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">95%</div>
+                            <div class="label">Increased STEM Interest</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">85%</div>
+                            <div class="label">Underserved Backgrounds</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-category">
+                    <h3>Programs & Events</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="number">25+</div>
+                            <div class="label">Total Events Hosted</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">20+</div>
+                            <div class="label">Science Nights</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">5</div>
+                            <div class="label">STEM Workshops</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">1</div>
+                            <div class="label">Summer Camp</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">10+</div>
+                            <div class="label">Original Experiments</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-category">
+                    <h3>Volunteers & Leadership</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="number">100+</div>
+                            <div class="label">Student Mentors</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">7</div>
+                            <div class="label">States Represented</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">20,000+</div>
+                            <div class="label">Students Reached by Mentors</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">1,200+</div>
+                            <div class="label">Volunteer Hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-category">
+                    <h3>Expanding Access Globally</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="number">100+</div>
+                            <div class="label">"STEM-in-a-Box" Kits</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">5</div>
+                            <div class="label">Rural Schools (Africa)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-category">
+                    <h3>Recognition</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="number">1</div>
+                            <div class="label">Korea Daily Newspaper Feature</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-link-columns">
+                <div>
+                    <a href="about.html">About Us</a>
+                    <a href="index.html#programs">Programs</a>
+                    <a href="impact.html">Our Impact</a>
+                    <a href="index.html#countries-impacted">Global Reach</a>
+                </div>
+                <div>
+                    <a href="index.html#get-involved">Get Involved</a>
+                    <a href="index.html#contact">Contact</a>
+                    <a href="members.html">Our Board</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/steamlabs_official" target="_blank">Instagram</a>
+            </div>
+            <p class="footer-copyright">&copy; 2025 STEAMLabs. All rights reserved. STEAMLabs is a registered 501(c)(3) nonprofit organization.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Message Box for user feedback -->
+    <div id="message-box" class="message-box"></div>
+
+    <script type="text/javascript">
+        // Basic JavaScript for mobile navigation toggle
+        const burger = document.querySelector('.burger');
+        const navLinks = document.querySelector('.nav-links');
+        const navLinksLi = document.querySelectorAll('.nav-links li');
+
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+            navLinksLi.forEach((link, index) => {
+                if (link.style.animation) {
+                    link.style.animation = '';
+                } else {
+                    link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                }
+            });
+            burger.classList.toggle('toggle');
+        });
+    </script>
+</body>
+</html>
